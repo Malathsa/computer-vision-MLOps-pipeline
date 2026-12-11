@@ -1,0 +1,26 @@
+stages:
+  prepare:
+    cmd: python -m src.data.prepare
+    deps:
+      - src/data/prepare.py
+    outs:
+      - data/raw
+      - data/manifest.json
+  train:
+    cmd: python -m src.training.train --config params.yaml
+    deps:
+      - src/training/train.py
+      - data/raw
+      - params.yaml
+    params:
+      - seed
+      - epochs
+      - batch_size
+      - learning_rate
+      - max_train_samples
+    outs:
+      - artifacts/model.pth
+      - artifacts/model_metadata.json
+    metrics:
+      - artifacts/metrics.json:
+          cache: false
